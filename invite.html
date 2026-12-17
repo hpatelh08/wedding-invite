@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#3A0B12">
+<meta name="robots" content="noindex, nofollow">
+<title>Wedding invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{min-height:100vh;margin:0;padding:2rem 1rem;background:#3a0b12;color:#2a1810;font-family:Mukta,sans-serif;transition:background .25s ease}
+  body[data-design="royal"]{background:#102e2a}
+  .frame{width:min(100%,760px);margin:0 auto}
+  .topline{margin:0 0 1rem;text-align:center;color:#f0d896;font:1rem 'Yatra One',cursive}
+  body[data-design="floral"]{background:#5a3440}
+  body[data-design="floral"] .topline{color:#f1c4c5}
+  body[data-design="royal"] .topline{color:#f0d896}
+  .invitation{--paper:#f6eedf;--border:#c9a34e;--accent:#7a1e2b;--secondary:#8a6420;--body:#2a1810;--muted:#614843;--soft:#735f51;position:relative;overflow:hidden;border:1px solid var(--border);background:var(--paper);box-shadow:0 24px 70px rgba(0,0,0,.4)}
+  .invitation[data-design="floral"]{--paper:#fff6f1;--border:#d49b9d;--accent:#934858;--secondary:#b36e78;--body:#442b31;--muted:#76555c;--soft:#8a6870}
+  .invitation[data-design="royal"]{--paper:#153b36;--border:#c9a34e;--accent:#f0d896;--secondary:#d6b766;--body:#fff8e9;--muted:#e1d6bd;--soft:#cab995}
+  .invitation::before,.invitation::after{position:absolute;z-index:2;left:50%;width:130px;height:1px;content:'';background:var(--border);transform:translateX(-50%)}
+  .invitation::before{top:0}.invitation::after{bottom:0}
+  .photo{display:block;width:100%;max-height:360px;aspect-ratio:16/7;object-fit:cover;background:#3a0b12}
+  .photo[hidden]{display:none}
+  .content{padding:clamp(1.5rem,6vw,3.5rem);text-align:center}
+  .invitation[data-design="floral"]{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);align-items:stretch}
+  .invitation[data-design="floral"] .photo{width:100%;height:100%;max-height:none;min-height:100%;aspect-ratio:auto;grid-column:1;grid-row:1}
+  .invitation[data-design="floral"] .content{grid-column:2;grid-row:1;text-align:left}
+  .invitation[data-design="floral"] .blessing{margin-left:0}
+  .invitation[data-design="floral"] .divider{margin-left:0}
+  .invitation[data-design="floral"] .event-list{max-width:none;margin-left:0}
+  .invitation[data-design="floral"] .event{text-align:left}
+  .invitation[data-design="royal"] .photo{width:min(46%,260px);height:auto;max-height:none;aspect-ratio:1;margin:2rem auto 0;border:4px double var(--border);border-radius:50%}
+  .invitation[data-design="royal"] .content{padding-top:1.75rem}
+  .invitation[data-design="royal"] .event{border-top-style:double}
+  .invocation{margin:0;color:var(--secondary);font:1.15rem 'Yatra One',cursive}
+  .blessing{margin:1.5rem auto .5rem;color:var(--muted);font-size:1rem}
+  h1{margin:.5rem 0;color:var(--accent);font:clamp(2rem,7vw,3.5rem)/1.25 'Yatra One',cursive;overflow-wrap:anywhere}
+  .names{margin:.7rem 0;color:var(--body);font:600 clamp(1.5rem,5vw,2.4rem)/1.35 Mukta,sans-serif;overflow-wrap:anywhere}
+  .couple-short{margin:.3rem 0 1.15rem;color:var(--secondary);font:italic 1.4rem 'Cormorant Garamond',serif}
+  .date-city{margin:0;color:var(--body);font-size:1.05rem;line-height:1.8}
+  .divider{width:90px;height:1px;margin:1.4rem auto;background:var(--border)}
+  .venue-name{margin:0;color:var(--accent);font:1.4rem 'Yatra One',cursive}
+  .venue-address,.parking{margin:.4rem auto 0;max-width:560px;color:var(--muted);line-height:1.7;overflow-wrap:anywhere}
+  .parking{font-size:.92rem;color:var(--soft)}
+  .map-link{display:inline-block;margin-top:.85rem;padding:.55rem .9rem;border:1px solid var(--secondary);color:var(--accent);font-weight:600;text-decoration:none}
+  .map-link[hidden]{display:none}
+  .events-title{margin:1.6rem 0 .75rem;color:var(--secondary);font:1.3rem 'Yatra One',cursive}
+  .event-list{display:grid;gap:.65rem;max-width:560px;margin:0 auto}
+  .event{padding:.75rem .5rem;border-top:1px solid var(--border)}
+  .event h3{margin:0;color:var(--body);font:600 1.15rem Mukta,sans-serif;overflow-wrap:anywhere}
+  .event p{margin:.15rem 0 0;color:var(--muted);line-height:1.55;overflow-wrap:anywhere}
+  .closing{margin:1.5rem auto 0;color:var(--accent);font:1.25rem 'Yatra One',cursive}
+  .footer-line{max-width:540px;margin:.7rem auto 0;color:var(--muted);line-height:1.7}
+  .missing{width:min(100%,560px);margin:10vh auto;padding:2rem;border:1px solid #c9a34e;background:#f6eedf;text-align:center}
+  .missing[hidden]{display:none}
+  .missing h1{font-size:2rem}
+  @media(max-width:520px){body{padding:1rem .7rem}.photo{aspect-ratio:4/3}.content{padding:1.5rem 1.1rem}.blessing{margin-top:1rem}.invitation[data-design="floral"]{display:block}.invitation[data-design="floral"] .photo{height:auto;min-height:0;max-height:300px;aspect-ratio:4/3}.invitation[data-design="floral"] .content{text-align:left;border-left:4px solid var(--border)}.invitation[data-design="floral"] .blessing,.invitation[data-design="floral"] .divider{margin-left:0;margin-right:auto}.invitation[data-design="floral"] .event-list{margin-left:0}.invitation[data-design="floral"] .event{text-align:left}}
+</style>
+</head>
+<body>
+<main class="frame">
+  <p class="topline">॥ मंगल परिणय ॥</p>
+  <article id="invitation" class="invitation" hidden>
+    <img id="couplePhoto" class="photo" alt="">
+    <div class="content">
+      <p class="invocation">॥ श्री गणेशाय नमः ॥</p>
+      <p id="blessingsLine" class="blessing"></p>
+      <h1 id="titleHindi"></h1>
+      <p id="coupleNames" class="names"></p>
+      <p id="coupleShort" class="couple-short"></p>
+      <p id="dateCity" class="date-city"></p>
+      <div class="divider"></div>
+      <h2 id="venueName" class="venue-name"></h2>
+      <p id="venueAddress" class="venue-address"></p>
+      <p id="parkingNote" class="parking"></p>
+      <a id="mapLink" class="map-link" target="_blank" rel="noopener noreferrer" hidden>Get directions</a>
+      <h2 class="events-title">कार्यक्रम</h2>
+      <div id="eventList" class="event-list"></div>
+      <p id="invitationNote" class="closing"></p>
+      <p id="footerLine" class="footer-line"></p>
+    </div>
+  </article>
+  <section id="missing" class="missing" hidden>
+    <p class="invocation">॥ श्री गणेशाय नमः ॥</p>
+    <h1>Invitation link unavailable</h1>
+    <p>This link does not contain invitation details. Ask the host for a new invitation link.</p>
+  </section>
+</main>
+<script>
+(async function () {
+  'use strict';
+  var encoded = new URLSearchParams(window.location.hash.slice(1)).get('data');
+  var token = new URLSearchParams(window.location.search).get('token');
+  var invite;
+  try {
+    if (token) {
+      var response = await fetch('/api/shared/' + encodeURIComponent(token));
+      var result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'Invitation link is unavailable');
+      invite = result.invitation;
+    } else {
+      if (!encoded) throw new Error('Missing invitation data');
+      var base64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
+      base64 += '='.repeat((4 - base64.length % 4) % 4);
+      var binary = atob(base64);
+      var bytes = Uint8Array.from(binary, function (character) { return character.charCodeAt(0); });
+      invite = JSON.parse(new TextDecoder().decode(bytes));
+    }
+    if (!invite || !invite.couple || !invite.event || !invite.venue || !invite.schedule || !Array.isArray(invite.schedule.events)) throw new Error('Invalid invitation data');
+  } catch (error) {
+    document.getElementById('missing').hidden = false;
+    return;
+  }
+
+  var card = document.getElementById('invitation');
+  var template = invite.design && ['classic', 'floral', 'royal'].indexOf(invite.design.template) !== -1 ? invite.design.template : 'classic';
+  card.dataset.design = template;
+  document.body.dataset.design = template;
+  function text(id, value) { document.getElementById(id).textContent = value || ''; }
+  text('blessingsLine', invite.hosts && invite.hosts.blessingsLine);
+  text('titleHindi', invite.event.titleHindi);
+  text('coupleNames', [invite.couple.brideName, invite.couple.groomName].filter(Boolean).join(' ❋ '));
+  text('coupleShort', invite.couple.coupleShort);
+  text('dateCity', [invite.event.dateDisplay, invite.event.cityLine].filter(Boolean).join(' · '));
+  text('venueName', invite.venue.name);
+  text('venueAddress', invite.venue.city);
+  text('parkingNote', invite.venue.parkingNote);
+  text('invitationNote', invite.hosts && invite.hosts.invitationNote);
+  text('footerLine', invite.footer && invite.footer.line);
+  document.title = (invite.event.titleHindi || 'Wedding invitation') + ' | ' + [invite.couple.brideName, invite.couple.groomName].filter(Boolean).join(' & ');
+
+  var photo = document.getElementById('couplePhoto');
+  if (invite.media && invite.media.introImage) {
+    photo.src = invite.media.introImage;
+    photo.alt = [invite.couple.groomName, invite.couple.brideName].filter(Boolean).join(' and ');
+    photo.hidden = false;
+    photo.addEventListener('error', function () { photo.hidden = true; }, { once: true });
+  } else {
+    photo.hidden = true;
+  }
+
+  var mapTarget = invite.venue.mapLink || 'https://maps.google.com/?q=' + encodeURIComponent([invite.venue.name, invite.venue.city].filter(Boolean).join(', '));
+  try {
+    var mapUrl = new URL(mapTarget, window.location.href);
+    if (['http:', 'https:'].indexOf(mapUrl.protocol) !== -1) {
+      var mapLink = document.getElementById('mapLink');
+      mapLink.href = mapUrl.href;
+      mapLink.hidden = false;
+    }
+  } catch (error) {}
+
+  var eventList = document.getElementById('eventList');
+  invite.schedule.events.forEach(function (item) {
+    var event = document.createElement('section');
+    event.className = 'event';
+    var heading = document.createElement('h3');
+    heading.textContent = item.title || '';
+    event.appendChild(heading);
+    [item.titleEnglish, [item.dateDisplay, item.timeDisplay].filter(Boolean).join(' · '), item.venueLine].forEach(function (value) {
+      if (!value) return;
+      var line = document.createElement('p');
+      line.textContent = value;
+      event.appendChild(line);
+    });
+    eventList.appendChild(event);
+  });
+  card.hidden = false;
+})();
+</script>
+</body>
+</html>

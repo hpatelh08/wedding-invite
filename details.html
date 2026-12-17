@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#3A0B12">
+<title>Invitation details | शुभ विवाह</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: { colors: {
+    maroon: { deep: '#3A0B12', DEFAULT: '#7A1E2B', light: '#9C2C3A' },
+    marigold: { DEFAULT: '#E8961F', light: '#F4B94D' },
+    brass: { DEFAULT: '#C9A34E', light: '#F0D896', dark: '#8A6420' },
+    cream: '#F6EEDD', ink: '#2A1810'
+  }, fontFamily: { display: ['"Yatra One"', 'cursive'], body: ['Mukta', 'sans-serif'], serif: ['"Cormorant Garamond"', 'serif'] } } };
+</script>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#f6eedf;color:#2a1810;font-family:Mukta,sans-serif}
+  .topbar{background:#3a0b12;color:#f6eedd;border-bottom:1px solid rgba(201,163,78,.4)}
+  .brand-mark{color:#f0d896;font-family:'Yatra One',cursive}
+  .page-shell{width:min(100% - 2rem,1000px);margin:0 auto;padding:2.5rem 0 5rem}
+  .intro{padding-bottom:1.75rem;border-bottom:1px solid rgba(138,100,32,.25)}
+  .eyebrow{color:#8a6420;font:1rem 'Yatra One',cursive}
+  .form-section{padding:1.65rem 0;border-bottom:1px solid rgba(138,100,32,.22)}
+  .section-title{display:flex;align-items:center;gap:.65rem;margin:0 0 1.1rem;color:#3a0b12;font:1.25rem 'Yatra One',cursive}
+  .section-title::before{content:'';width:18px;height:1px;background:#c9a34e}
+  .field{display:block;color:#533f34;font-size:.92rem;font-weight:600}
+  .field input,.field textarea{display:block;width:100%;margin-top:.35rem;padding:.68rem .8rem;border:1px solid #c9b9a2;border-radius:3px;background:#fffdf8;color:#2a1810;font:400 1rem Mukta,sans-serif;outline:none}
+  .field textarea{min-height:84px;resize:vertical}
+  .field input:focus,.field textarea:focus{border-color:#7a1e2b;box-shadow:0 0 0 3px rgba(122,30,43,.1)}
+  .field-hint{margin:.25rem 0 0;color:#7a6857;font-size:.8rem;font-weight:400}
+  .photo-preview{width:min(100%,360px);max-height:240px;margin-top:.85rem;object-fit:cover;border:1px solid rgba(138,100,32,.35)}
+  .photo-preview[hidden]{display:none}
+  .design-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}
+  .design-choice{display:block;padding:.65rem;border:1px solid #c9b9a2;background:#fffaf0;cursor:pointer}
+  .design-choice.is-selected{border-color:#7a1e2b;box-shadow:0 0 0 2px rgba(122,30,43,.12)}
+  .design-swatch{display:flex;aspect-ratio:1.55;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;border:1px solid #c9a34e;background:#f6eedf;color:#7a1e2b;text-align:center}
+  .design-swatch strong{font:1.15rem 'Yatra One',cursive}
+  .design-swatch small{font-size:.72rem}
+  .design-swatch[data-design="floral"]{border-color:#d49b9d;background:#fff6f1;color:#934858}
+  .design-swatch[data-design="floral"]{position:relative;align-items:flex-start;padding-left:43%;text-align:left}
+  .design-swatch[data-design="floral"]::before{position:absolute;inset:0 auto 0 0;width:36%;display:grid;place-items:center;content:'✿';border-right:1px solid #d49b9d;background:#f1ddda;color:#b36e78;font-size:1.5rem}
+  .design-swatch[data-design="royal"]{border-color:#c9a34e;background:#153b36;color:#f0d896}
+  .design-swatch[data-design="royal"]{position:relative;border:3px double #c9a34e;padding-top:.8rem}
+  .design-swatch[data-design="royal"]::before{position:absolute;top:.3rem;left:50%;content:'✦';color:#c9a34e;transform:translateX(-50%);font-size:.7rem}
+  .design-name{display:block;margin-top:.5rem;color:#49302c;font-size:.85rem;font-weight:600}
+  @media(max-width:680px){.design-options{grid-template-columns:1fr}}
+  .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+  .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+  .event-list{display:grid;gap:1rem}
+  .event-item{padding:1rem;border:1px solid rgba(138,100,32,.27);background:rgba(255,253,248,.65)}
+  .event-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.75rem;color:#7a1e2b;font-weight:700}
+  .icon-button{width:36px;height:36px;border:1px solid rgba(122,30,43,.25);background:#fffaf0;color:#7a1e2b;font-size:1.2rem;cursor:pointer}
+  .actions{position:sticky;bottom:0;display:flex;justify-content:flex-end;gap:.75rem;padding:1rem 0;background:linear-gradient(180deg,rgba(246,238,223,0),#f6eedf 25%)}
+  .button{min-height:46px;padding:.65rem 1.15rem;border:1px solid #8a6420;cursor:pointer;font:600 .98rem Mukta,sans-serif}
+  .button-secondary{background:#fffaf0;color:#5a302a}
+  .button-primary{background:#7a1e2b;color:#fff9e9}
+  .button-primary:hover{background:#5a111d}
+  .status{min-height:1.5rem;margin:.75rem 0 0;color:#315d3a;font-size:.9rem}
+  .status[data-state="error"]{color:#a12525}
+  .share-result{margin:.75rem 0 0;padding:.85rem;border:1px solid rgba(138,100,32,.3);background:#fffaf0}
+  .share-result[hidden]{display:none}
+  .share-result input{width:100%;margin-top:.45rem;padding:.65rem;border:1px solid #c9b9a2;background:#fff;color:#2a1810;font:400 .85rem Mukta,sans-serif}
+  @media(max-width:680px){.page-shell{width:min(100% - 1.25rem,1000px);padding-top:1.5rem}.grid-2,.grid-3{grid-template-columns:1fr}.actions{display:grid;grid-template-columns:1fr 1fr}.button{padding:.55rem .65rem}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="mx-auto flex min-h-16 w-[min(100%-2rem,1000px)] items-center justify-between gap-4">
+    <div class="brand-mark">॥ शुभ विवाह ॥</div>
+    <a class="text-sm text-brass-light underline underline-offset-4" href="index.html">Back to invitation</a>
+  </div>
+</header>
+<main class="page-shell">
+  <div class="intro">
+    <p class="eyebrow">॥ श्री गणेशाय नमः ॥</p>
+    <h1 class="mt-2 font-display text-3xl text-maroon-deep">Personalize your invitation</h1>
+    <p class="mt-2 max-w-2xl text-ink/70">Enter the details exactly as you want guests to see them. Saving returns to the invitation with your changes applied.</p>
+  </div>
+  <form id="detailsForm">
+    <section class="form-section">
+      <h2 class="section-title">Couple</h2>
+      <div class="grid-2">
+        <label class="field">Bride's name<input name="brideName" required></label>
+        <label class="field">Groom's name<input name="groomName" required></label>
+      </div>
+      <label class="field mt-4">Short couple line<input name="coupleShort" placeholder="e.g. Aanya weds Arjun"></label>
+    </section>
+    <section class="form-section">
+      <h2 class="section-title">Hosts and invitation</h2>
+      <div class="grid-2">
+        <label class="field">Blessings line<input name="blessingsLine"></label>
+        <label class="field">Invitation closing<input name="invitationNote"></label>
+      </div>
+      <label class="field mt-4">Invitation title<input name="titleHindi" required placeholder="शुभ विवाह"></label>
+    </section>
+    <section class="form-section">
+      <h2 class="section-title">Wedding date and place</h2>
+      <div class="grid-2">
+        <label class="field">Date shown on invitation<input name="dateDisplay" required placeholder="21 November 2026, Saturday"></label>
+        <label class="field">City shown on invitation<input name="cityLine" placeholder="नई दिल्ली"></label>
+      </div>
+    </section>
+    <section class="form-section">
+      <h2 class="section-title">Invitation card design</h2>
+      <p class="field-hint mb-3">Choose a layout and color style for the full invitation, shared card, PNG, and video.</p>
+      <div id="designOptions" class="design-options">
+        <label class="design-choice">
+          <input type="radio" name="cardDesign" value="classic">
+          <span class="design-swatch" data-design="classic"><small>॥ श्री गणेशाय नमः ॥</small><strong>शुभ विवाह</strong><small>पलक ❋ सूरज</small></span>
+          <span class="design-name">Traditional · Maroon &amp; brass</span>
+        </label>
+        <label class="design-choice">
+          <input type="radio" name="cardDesign" value="floral">
+          <span class="design-swatch" data-design="floral"><small>॥ श्री गणेशाय नमः ॥</small><strong>शुभ विवाह</strong><small>पलक ❋ सूरज</small></span>
+          <span class="design-name">Photo-led split · Rose &amp; ivory</span>
+        </label>
+        <label class="design-choice">
+          <input type="radio" name="cardDesign" value="royal">
+          <span class="design-swatch" data-design="royal"><small>॥ श्री गणेशाय नमः ॥</small><strong>शुभ विवाह</strong><small>पलक ❋ सूरज</small></span>
+          <span class="design-name">Royal medallion · Emerald &amp; gold</span>
+        </label>
+      </div>
+    </section>
+    <section class="form-section">
+      <h2 class="section-title">Venue</h2>
+      <div class="grid-2">
+        <label class="field">Venue name<input name="venueName" required></label>
+        <label class="field">Full venue address<input name="venueCity" required></label>
+      </div>
+      <div class="grid-2 mt-4">
+        <label class="field">Map search query<input name="mapQuery" placeholder="Leave blank to use venue name and address"></label>
+        <label class="field">Google Maps directions link<input name="mapLink" type="url" placeholder="https://maps.google.com/..."></label>
+      </div>
+      <label class="field mt-4">Parking or arrival note<input name="parkingNote"></label>
+    </section>
+    <section class="form-section">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="section-title mb-0">Event schedule</h2>
+        <button id="addEvent" class="button button-secondary" type="button">+ Add event</button>
+      </div>
+      <p class="field-hint mt-2 mb-4">Add each ceremony. Date/time below powers the calendar button.</p>
+      <div id="eventList" class="event-list"></div>
+    </section>
+    <section class="form-section">
+      <h2 class="section-title">Photo and closing line</h2>
+      <label class="field">Choose a photo from this device<input id="introImageFile" type="file" accept="image/*"></label>
+      <p class="field-hint">The image is resized and stored in this browser. You can also use a hosted image URL or filename below.</p>
+      <img id="photoPreview" class="photo-preview" alt="Couple photo preview" hidden>
+      <label class="field mt-4">Or enter a photo URL or local filename<input name="introImage" placeholder="image1.jpg"></label>
+      <label class="field mt-4">Footer blessing<input name="footerLine"></label>
+    </section>
+    <div class="actions">
+      <a class="button button-secondary text-center no-underline" href="index.html">Cancel</a>
+      <button id="downloadCard" class="button button-secondary" type="button">Download invitation card</button>
+      <button id="downloadVideo" class="button button-secondary" type="button">Download video invitation</button>
+      <button id="copyInviteLink" class="button button-secondary" type="button">Copy invitation link</button>
+      <button class="button button-primary" type="submit">Save and open invitation</button>
+    </div>
+    <div id="shareResult" class="share-result" hidden>
+      <label class="field" for="shareUrl">Invitation link
+        <input id="shareUrl" type="url" readonly>
+      </label>
+      <p id="shareNotice" class="field-hint mt-2"></p>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </form>
+</main>
+<template id="eventTemplate">
+  <fieldset class="event-item">
+    <div class="event-head"><legend>Event</legend><button class="icon-button remove-event" type="button" aria-label="Remove event" title="Remove event">×</button></div>
+    <div class="grid-2">
+      <label class="field">Event title<input data-key="title" required></label>
+      <label class="field">English title<input data-key="titleEnglish"></label>
+    </div>
+    <div class="grid-3 mt-4">
+      <label class="field">Date shown<input data-key="dateDisplay" required placeholder="20 November 2026"></label>
+      <label class="field">Start date and time<input data-key="dateISO" type="datetime-local" required></label>
+      <label class="field">Time shown<input data-key="timeDisplay" required placeholder="सायं 6:00 बजे"></label>
+    </div>
+    <label class="field mt-4">Event venue or address<input data-key="venueLine" required></label>
+  </fieldset>
+</template>
+<script>
+(async function () {
+  'use strict';
+  var STORAGE_KEY = 'weddingInviteConfig';
+  var fallback = {
+    couple: { brideName: 'पलक', groomName: 'सूरज', coupleShort: 'Palak weds Suraj' },
+    hosts: { blessingsLine: 'माता-पिता एवं समस्त परिवारजनों के आशीर्वाद से', invitationNote: 'सादर आमंत्रित' },
+    event: { titleHindi: 'शुभ विवाह', dateDisplay: '21 November 2026, Saturday', cityLine: 'नई दिल्ली' },
+    venue: { name: 'Kangana Grand Banquet', city: 'Opposite Metro Pillar 695, Near Uttam Nagar West Metro Station, Delhi – 110059', mapQuery: '', mapLink: 'https://maps.app.goo.gl/bRyBuKApFEE5hXqc8', parkingNote: 'Valet parking available at venue' },
+    schedule: { events: [
+      { title: 'हल्दी समारोह', titleEnglish: 'HALDI CEREMONY', dateDisplay: '20 नवंबर 2026, शुक्रवार', dateISO: '2026-11-20T11:00', timeDisplay: 'प्रातः 11:00 बजे', venueLine: 'Residence, Vikaspuri' },
+      { title: 'मेहंदी समारोह', titleEnglish: 'MEHANDI CEREMONY', dateDisplay: '20 नवंबर 2026, शुक्रवार', dateISO: '2026-11-20T18:00', timeDisplay: 'सायं 6:00 बजे', venueLine: 'Residence, Vikaspuri' },
+      { title: 'विवाह समारोह', titleEnglish: 'WEDDING CEREMONY', dateDisplay: '21 नवंबर 2026, शनिवार', dateISO: '2026-11-21T19:00', timeDisplay: 'सायं 7:00 बजे', venueLine: 'Kangana Grand Banquet, Delhi' }
+    ] },
+    design: { template: 'classic' },
+    media: { introImage: 'image1.jpg' },
+    footer: { line: 'आपका शुभ आगमन ही हमारे लिए सबसे बड़ा आशीर्वाद होगा' }
+  };
+  var config = fallback;
+  try {
+    var sessionResponse = await fetch('/api/session');
+    var sessionResult = await sessionResponse.json();
+    if (!sessionResponse.ok || !sessionResult.authenticated) {
+      window.location.replace('index.html');
+      return;
+    }
+    var invitationResponse = await fetch('/api/invitation');
+    var invitationResult = await invitationResponse.json();
+    if (!invitationResponse.ok) throw new Error(invitationResult.error || 'Could not load invitation.');
+    config = invitationResult.invitation || fallback;
+  } catch (error) {
+    window.location.replace('index.html');
+    return;
+  }
+  config.couple = Object.assign({}, fallback.couple, config.couple || {});
+  config.hosts = Object.assign({}, fallback.hosts, config.hosts || {});
+  config.event = Object.assign({}, fallback.event, config.event || {});
+  config.venue = Object.assign({}, fallback.venue, config.venue || {});
+  config.schedule = Object.assign({}, fallback.schedule, config.schedule || {});
+  config.design = Object.assign({}, fallback.design, config.design || {});
+  config.media = Object.assign({}, fallback.media, config.media || {});
+  config.footer = Object.assign({}, fallback.footer, config.footer || {});
+  if (!Array.isArray(config.schedule.events)) config.schedule.events = fallback.schedule.events;
+
+  var form = document.getElementById('detailsForm');
+  function setValue(name, value) { var input = form.elements[name]; if (input) input.value = value || ''; }
+  setValue('brideName', config.couple.brideName); setValue('groomName', config.couple.groomName); setValue('coupleShort', config.couple.coupleShort);
+  setValue('blessingsLine', config.hosts.blessingsLine); setValue('invitationNote', config.hosts.invitationNote);
+  setValue('titleHindi', config.event.titleHindi); setValue('dateDisplay', config.event.dateDisplay); setValue('cityLine', config.event.cityLine);
+  setValue('venueName', config.venue.name); setValue('venueCity', config.venue.city); setValue('mapQuery', config.venue.mapQuery); setValue('mapLink', config.venue.mapLink); setValue('parkingNote', config.venue.parkingNote);
+  var activeDesign = form.querySelector('input[name="cardDesign"][value="' + config.design.template + '"]') || form.querySelector('input[name="cardDesign"][value="classic"]');
+  activeDesign.checked = true;
+  function updateDesignSelection() {
+    form.querySelectorAll('.design-choice').forEach(function (choice) {
+      choice.classList.toggle('is-selected', choice.querySelector('input').checked);
+    });
+  }
+  form.querySelectorAll('input[name="cardDesign"]').forEach(function (input) {
+    input.addEventListener('change', updateDesignSelection);
+  });
+  updateDesignSelection();
+  var imageInput = form.elements.introImage;
+  var imageFileInput = document.getElementById('introImageFile');
+  var photoPreview = document.getElementById('photoPreview');
+  var uploadedImageData = (config.media.introImage || '').indexOf('data:image/') === 0 ? config.media.introImage : '';
+  if (uploadedImageData) {
+    photoPreview.src = uploadedImageData;
+    photoPreview.hidden = false;
+  } else {
+    setValue('introImage', config.media.introImage);
+    if (config.media.introImage) {
+      photoPreview.src = config.media.introImage;
+      photoPreview.hidden = false;
+      photoPreview.addEventListener('error', function () { photoPreview.hidden = true; }, { once: true });
+    }
+  }
+  setValue('footerLine', config.footer.line);
+
+  imageFileInput.addEventListener('change', function () {
+    var file = imageFileInput.files && imageFileInput.files[0];
+    if (!file) return;
+    if (!file.type || file.type.indexOf('image/') !== 0) {
+      showStatus('Choose a valid image file.', 'error');
+      imageFileInput.value = '';
+      return;
+    }
+    if (file.size > 15 * 1024 * 1024) {
+      showStatus('Choose an image smaller than 15 MB.', 'error');
+      imageFileInput.value = '';
+      return;
+    }
+
+    var objectUrl = URL.createObjectURL(file);
+    var image = new Image();
+    image.onload = function () {
+      URL.revokeObjectURL(objectUrl);
+      var scale = Math.min(1, 1200 / Math.max(image.naturalWidth, image.naturalHeight));
+      var canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+      var context = canvas.getContext('2d');
+      if (!context) { showStatus('Could not process this image in your browser.', 'error'); return; }
+      context.fillStyle = '#ffffff';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      canvas.toBlob(function (blob) {
+        if (!blob) { showStatus('Could not compress this image. Try another photo.', 'error'); return; }
+        if (blob.size > 2 * 1024 * 1024) {
+          showStatus('The resized photo is still too large. Choose a smaller image.', 'error');
+          return;
+        }
+        var reader = new FileReader();
+        reader.onload = function () {
+          uploadedImageData = reader.result;
+          imageFileInput.value = '';
+          imageInput.value = '';
+          photoPreview.src = uploadedImageData;
+          photoPreview.hidden = false;
+          showStatus('Photo added. Save the invitation to keep it in this browser.', '');
+        };
+        reader.onerror = function () { showStatus('Could not read the selected photo.', 'error'); };
+        reader.readAsDataURL(blob);
+      }, 'image/jpeg', 0.82);
+    };
+    image.onerror = function () {
+      URL.revokeObjectURL(objectUrl);
+      showStatus('Could not open this image. Choose a different file.', 'error');
+    };
+    image.src = objectUrl;
+  });
+
+  imageInput.addEventListener('input', function () {
+    uploadedImageData = '';
+    imageFileInput.value = '';
+    var source = imageInput.value.trim();
+    if (source) {
+      photoPreview.src = source;
+      photoPreview.hidden = false;
+      photoPreview.addEventListener('error', function () { photoPreview.hidden = true; }, { once: true });
+    } else {
+      photoPreview.hidden = true;
+    }
+  });
+
+  var eventList = document.getElementById('eventList');
+  var eventTemplate = document.getElementById('eventTemplate');
+  function addEvent(eventData) {
+    var item = eventTemplate.content.firstElementChild.cloneNode(true);
+    item.querySelectorAll('[data-key]').forEach(function (input) { input.value = (eventData && eventData[input.dataset.key]) || ''; });
+    item.querySelector('.remove-event').addEventListener('click', function () { item.remove(); updateEventLegends(); });
+    eventList.appendChild(item);
+    updateEventLegends();
+  }
+  function updateEventLegends() {
+    eventList.querySelectorAll('.event-head legend').forEach(function (legend, index) { legend.textContent = 'Event ' + (index + 1); });
+  }
+  config.schedule.events.forEach(addEvent);
+  document.getElementById('addEvent').addEventListener('click', function () { addEvent({}); });
+
+  var status = document.getElementById('status');
+  function showStatus(text, state) {
+    status.textContent = text;
+    status.dataset.state = state || '';
+  }
+
+  function collectInviteConfig() {
+    var events = Array.from(eventList.querySelectorAll('.event-item')).map(function (item) {
+      var eventData = {};
+      item.querySelectorAll('[data-key]').forEach(function (input) { eventData[input.dataset.key] = input.value.trim(); });
+      return eventData;
+    });
+    if (!events.length) {
+      throw new Error('Add at least one event to the schedule.');
+    }
+    return {
+      couple: { brideName: form.elements.brideName.value.trim(), groomName: form.elements.groomName.value.trim(), coupleShort: form.elements.coupleShort.value.trim() },
+      hosts: { blessingsLine: form.elements.blessingsLine.value.trim(), invitationNote: form.elements.invitationNote.value.trim() },
+      event: { titleHindi: form.elements.titleHindi.value.trim(), dateDisplay: form.elements.dateDisplay.value.trim(), cityLine: form.elements.cityLine.value.trim() },
+      venue: { name: form.elements.venueName.value.trim(), city: form.elements.venueCity.value.trim(), mapQuery: form.elements.mapQuery.value.trim(), mapLink: form.elements.mapLink.value.trim(), parkingNote: form.elements.parkingNote.value.trim() },
+      schedule: { events: events },
+      design: { template: form.elements.cardDesign.value },
+      media: Object.assign({}, config.media, { introImage: uploadedImageData || form.elements.introImage.value.trim() || 'image1.jpg' }),
+      footer: { line: form.elements.footerLine.value.trim() }
+    };
+  }
+
+  function wrapCanvasText(context, value, maxWidth) {
+    var lines = [];
+    String(value || '').split(/\s+/).forEach(function (word) {
+      if (!word) return;
+      var current = lines.length - 1;
+      var candidate = current >= 0 ? lines[current] + ' ' + word : word;
+      if (current >= 0 && context.measureText(candidate).width <= maxWidth) lines[current] = candidate;
+      else lines.push(word);
+    });
+    return lines;
+  }
+
+  function getDesignPalette(template) {
+    var palettes = {
+      classic: { outer: '#3A0B12', paper: '#F6EEDD', border: '#C9A34E', accent: '#7A1E2B', secondary: '#8A6420', body: '#2A1810', muted: '#614843', soft: '#735F51' },
+      floral: { outer: '#60343C', paper: '#FFF6F1', border: '#D49B9D', accent: '#934858', secondary: '#B36E78', body: '#442B31', muted: '#76555C', soft: '#8A6870' },
+      royal: { outer: '#102E2A', paper: '#153B36', border: '#C9A34E', accent: '#F0D896', secondary: '#D6B766', body: '#FFF8E9', muted: '#E1D6BD', soft: '#CAB995' }
+    };
+    return palettes[template] || palettes.classic;
+  }
+
+  function createInviteCanvas(invite) {
+    var canvas = document.createElement('canvas');
+    var events = invite.schedule.events;
+    canvas.width = 1080;
+    canvas.height = Math.max(1400, 1120 + events.length * 150);
+    var context = canvas.getContext('2d');
+    if (!context) throw new Error('Your browser could not prepare the invitation image.');
+    var template = invite.design && invite.design.template || 'classic';
+    var palette = getDesignPalette(template);
+
+    context.fillStyle = palette.outer;
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.fillStyle = palette.paper;
+    context.fillRect(42, 42, canvas.width - 84, canvas.height - 84);
+    context.strokeStyle = palette.border;
+    context.lineWidth = 3;
+    context.strokeRect(62, 62, canvas.width - 124, canvas.height - 124);
+    if (template === 'royal') {
+      context.lineWidth = 2;
+      context.strokeRect(82, 82, canvas.width - 164, canvas.height - 164);
+    }
+    var textX = template === 'floral' ? 150 : canvas.width / 2;
+    var textAlign = template === 'floral' ? 'left' : 'center';
+    context.textAlign = textAlign;
+    if (template === 'floral') {
+      context.fillStyle = palette.border;
+      context.fillRect(105, 95, 5, canvas.height - 190);
+    }
+    var y = template === 'royal' ? 165 : 145;
+    function drawWrapped(value, font, color, maxWidth, lineHeight) {
+      context.font = font;
+      context.fillStyle = color;
+      var lines = wrapCanvasText(context, value, maxWidth);
+      lines.forEach(function (line) { context.fillText(line, textX, y); y += lineHeight; });
+      y += 14;
+    }
+
+    drawWrapped('॥ श्री गणेशाय नमः ॥', '30px "Yatra One", serif', palette.secondary, 850, 44);
+    drawWrapped(invite.hosts.blessingsLine, '26px "Mukta", sans-serif', palette.muted, 850, 38);
+    drawWrapped(invite.event.titleHindi, '66px "Yatra One", serif', palette.accent, 850, 82);
+    drawWrapped(invite.couple.brideName + '  ❋  ' + invite.couple.groomName, '48px "Mukta", sans-serif', palette.body, 850, 64);
+    drawWrapped(invite.couple.coupleShort, 'italic 30px "Cormorant Garamond", serif', palette.secondary, 850, 42);
+    drawWrapped(invite.event.dateDisplay, '30px "Mukta", sans-serif', palette.body, 850, 42);
+    drawWrapped(invite.event.cityLine, '28px "Mukta", sans-serif', palette.muted, 850, 40);
+    context.strokeStyle = palette.border; context.lineWidth = 2;
+    context.beginPath();
+    context.moveTo(template === 'floral' ? 150 : 235, y);
+    context.lineTo(template === 'floral' ? canvas.width - 100 : 845, y);
+    context.stroke(); y += 42;
+    drawWrapped(invite.venue.name, '34px "Mukta", sans-serif', palette.accent, 850, 46);
+    drawWrapped(invite.venue.city, '24px "Mukta", sans-serif', palette.muted, 820, 34);
+    if (invite.venue.parkingNote) drawWrapped(invite.venue.parkingNote, '22px "Mukta", sans-serif', palette.soft, 820, 32);
+    drawWrapped('कार्यक्रम', '34px "Yatra One", serif', palette.secondary, 850, 46);
+    events.forEach(function (item) {
+      drawWrapped(item.title, '28px "Mukta", sans-serif', palette.body, 850, 38);
+      drawWrapped([item.dateDisplay, item.timeDisplay].filter(Boolean).join(' · '), '22px "Mukta", sans-serif', palette.muted, 850, 32);
+      drawWrapped(item.venueLine, '21px "Mukta", sans-serif', palette.soft, 820, 30);
+    });
+    if (invite.hosts.invitationNote) drawWrapped(invite.hosts.invitationNote, '26px "Yatra One", serif', palette.accent, 850, 38);
+    drawWrapped(invite.footer.line, '22px "Mukta", sans-serif', palette.muted, 850, 32);
+    return canvas;
+  }
+
+  function downloadInviteCard(invite) {
+    var canvas = createInviteCanvas(invite);
+    canvas.toBlob(function (blob) {
+      if (!blob) { showStatus('Could not create the card image in this browser.', 'error'); return; }
+      var downloadUrl = URL.createObjectURL(blob);
+      var downloadLink = document.createElement('a');
+      downloadLink.href = downloadUrl;
+      downloadLink.download = 'wedding-invitation.png';
+      downloadLink.click();
+      window.setTimeout(function () { URL.revokeObjectURL(downloadUrl); }, 1000);
+      showStatus('Invitation card downloaded as PNG.', '');
+    }, 'image/png');
+  }
+
+  function downloadInviteVideo(invite, button) {
+    if (!HTMLCanvasElement.prototype.captureStream || !window.MediaRecorder) {
+      throw new Error('Video export is not supported in this browser. Try the PNG download instead.');
+    }
+    var mimeType = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm']
+      .filter(function (type) { return MediaRecorder.isTypeSupported(type); })[0];
+    if (!mimeType) throw new Error('This browser cannot encode a WebM invitation video. Try the PNG download instead.');
+
+    var cardCanvas = createInviteCanvas(invite);
+    var videoCanvas = document.createElement('canvas');
+    videoCanvas.width = cardCanvas.width;
+    videoCanvas.height = cardCanvas.height;
+    var context = videoCanvas.getContext('2d');
+    var stream = videoCanvas.captureStream(24);
+    var recorder = new MediaRecorder(stream, { mimeType: mimeType, videoBitsPerSecond: 1800000 });
+    var palette = getDesignPalette(invite.design && invite.design.template);
+    var chunks = [];
+    var startTime = null;
+    var animationFrame = 0;
+    var stopTimer;
+    var durationMs = 6500;
+    button.disabled = true;
+    showStatus('Preparing animated invitation video...');
+
+    function finish() {
+      stream.getTracks().forEach(function (track) { track.stop(); });
+      if (animationFrame) cancelAnimationFrame(animationFrame);
+      if (stopTimer) clearTimeout(stopTimer);
+      button.disabled = false;
+    }
+
+    recorder.addEventListener('dataavailable', function (event) {
+      if (event.data && event.data.size) chunks.push(event.data);
+    });
+    recorder.addEventListener('error', function () {
+      finish();
+      showStatus('Video recording failed. Try the PNG download instead.', 'error');
+    });
+    recorder.addEventListener('stop', function () {
+      finish();
+      var blob = new Blob(chunks, { type: mimeType });
+      if (!blob.size) { showStatus('The browser returned an empty video. Try the PNG download instead.', 'error'); return; }
+      var videoUrl = URL.createObjectURL(blob);
+      var downloadLink = document.createElement('a');
+      downloadLink.href = videoUrl;
+      downloadLink.download = mimeType.indexOf('mp4') !== -1 ? 'wedding-invitation.mp4' : 'wedding-invitation.webm';
+      downloadLink.click();
+      window.setTimeout(function () { URL.revokeObjectURL(videoUrl); }, 1500);
+      showStatus('Animated video invitation downloaded.', '');
+    });
+
+    function drawFrame(timestamp) {
+      if (startTime === null) startTime = timestamp;
+      var elapsed = timestamp - startTime;
+      context.drawImage(cardCanvas, 0, 0);
+      for (var index = 0; index < 12; index++) {
+        var x = (index * 173 + elapsed * (0.025 + index % 3 * 0.008)) % videoCanvas.width;
+        var y = (index * 271 + elapsed * (0.035 + index % 2 * 0.012)) % videoCanvas.height;
+        context.save();
+        context.translate(x, y);
+        context.rotate(elapsed / 1200 + index);
+        context.fillStyle = palette.border;
+        context.globalAlpha = 0.28 + 0.35 * Math.sin(elapsed / 700 + index) ** 2;
+        context.beginPath();
+        context.ellipse(0, 0, 4, 10, 0, 0, Math.PI * 2);
+        context.fill();
+        context.globalAlpha = 1;
+        context.restore();
+      }
+      if (elapsed >= durationMs) {
+        if (recorder.state === 'recording') recorder.stop();
+        return;
+      }
+      animationFrame = requestAnimationFrame(drawFrame);
+    }
+
+    try {
+      recorder.start(250);
+      animationFrame = requestAnimationFrame(drawFrame);
+      stopTimer = window.setTimeout(function () {
+        if (recorder.state === 'recording') recorder.stop();
+      }, durationMs + 1500);
+    } catch (error) {
+      finish();
+      throw new Error('Could not start video recording in this browser. Try the PNG download instead.');
+    }
+  }
+
+  async function saveInviteToServer(invite) {
+    var response = await fetch('/api/invitation', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ invitation: invite })
+    });
+    var result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Could not save your invitation.');
+    return result;
+  }
+
+  async function shareInviteLink(invite) {
+    await saveInviteToServer(invite);
+    var response = await fetch('/api/invitation/share', { method: 'POST' });
+    var result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Could not create a share link.');
+    var shareUrl = new URL('invite.html?token=' + encodeURIComponent(result.token), window.location.href);
+    var shareResult = document.getElementById('shareResult');
+    var shareUrlInput = document.getElementById('shareUrl');
+    var shareNotice = document.getElementById('shareNotice');
+    shareUrlInput.value = shareUrl.href;
+    shareResult.hidden = false;
+    var localOnly = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    shareNotice.textContent = localOnly
+      ? 'This preview link only works on this device. Deploy the Python server publicly over HTTPS before forwarding it.'
+      : 'Anyone with this link can view the invitation. Avoid putting private details in a public link.';
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(shareUrl.href).then(function () {
+        showStatus('Invitation link copied. ' + (localOnly ? 'Deploy the Python server before forwarding it.' : 'It opens the read-only invitation.'), '');
+      }).catch(function () {
+        shareUrlInput.focus(); shareUrlInput.select();
+        showStatus('The link is shown below. Copy it manually.', 'error');
+      });
+    } else {
+      shareUrlInput.focus(); shareUrlInput.select();
+      var copied = false;
+      try { copied = document.execCommand('copy'); } catch (error) {}
+      showStatus(copied ? 'Invitation link copied.' : 'The link is shown below. Copy it manually.', copied ? '' : 'error');
+    }
+  }
+
+  document.getElementById('downloadCard').addEventListener('click', function () {
+    if (!form.reportValidity()) return;
+    try { downloadInviteCard(collectInviteConfig()); }
+    catch (error) { showStatus(error.message || 'Could not download the invitation card.', 'error'); }
+  });
+
+  document.getElementById('downloadVideo').addEventListener('click', function (event) {
+    if (!form.reportValidity()) return;
+    try { downloadInviteVideo(collectInviteConfig(), event.currentTarget); }
+    catch (error) { showStatus(error.message || 'Could not create the invitation video.', 'error'); }
+  });
+
+  document.getElementById('copyInviteLink').addEventListener('click', async function () {
+    if (!form.reportValidity()) return;
+    try { await shareInviteLink(collectInviteConfig()); }
+    catch (error) { showStatus(error.message || 'Could not create the invitation link.', 'error'); }
+  });
+
+  form.addEventListener('submit', async function (event) {
+    event.preventDefault();
+    var updated;
+    try { updated = collectInviteConfig(); }
+    catch (error) { showStatus(error.message, 'error'); return; }
+    try {
+      await saveInviteToServer(updated);
+      window.location.assign('index.html');
+    } catch (error) {
+      showStatus(error.message || 'Could not save the invitation to the Python server.', 'error');
+    }
+  });
+})();
+</script>
+</body>
+</html>
