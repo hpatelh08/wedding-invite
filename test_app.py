@@ -1,10 +1,12 @@
 import json
+import os
 import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
-from app import create_app
+from app import create_app, default_database_path
 
 
 class InvitationApiTests(unittest.TestCase):
@@ -119,6 +121,16 @@ class InvitationApiTests(unittest.TestCase):
         response = self.client.get("/api/invitation")
         self.assertEqual(response.status_code, 200)
         self.assertIsNone(response.json["invitation"])
+
+    def test_database_path_uses_writable_vercel_temp_directory(self) -> None:
+        with patch.dict(os.environ, {"VERCEL": "1"}):
+            path = default_database_path("/var/task/instance")
+        self.assertEqual(path, str(Path(tempfile.gettempdir()) / "wedding_invites.sqlite3"))
+
+        with patch.dict(os.environ):
+            os.environ.pop("VERCEL", None)
+            local_path = default_database_path("project/instance")
+        self.assertEqual(local_path, str(Path("project/instance") / "wedding_invites.sqlite3"))
 
 
 if __name__ == "__main__":

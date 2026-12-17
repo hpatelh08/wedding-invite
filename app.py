@@ -5,6 +5,7 @@ import os
 import re
 import secrets
 import sqlite3
+import tempfile
 from datetime import datetime, timezone
 from functools import wraps
 from pathlib import Path
@@ -31,8 +32,9 @@ STATIC_FILES = {
 
 def create_app(test_config: dict[str, Any] | None = None) -> Flask:
     app = Flask(__name__, static_folder=None)
+    default_database = default_database_path(app.instance_path)
     app.config.from_mapping(
-        DATABASE=str(Path(app.instance_path) / "wedding_invites.sqlite3"),
+        DATABASE=default_database,
         SECRET_KEY=os.environ.get("SECRET_KEY") or secrets.token_hex(32),
         SESSION_COOKIE_HTTPONLY=True,
         SESSION_COOKIE_SAMESITE="Lax",
@@ -267,6 +269,12 @@ def initialize_database(database_path: str) -> None:
 
 def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="microseconds")
+
+
+def default_database_path(instance_path: str) -> str:
+    if os.environ.get("VERCEL") == "1":
+        return str(Path(tempfile.gettempdir()) / "wedding_invites.sqlite3")
+    return str(Path(instance_path) / "wedding_invites.sqlite3")
 
 
 app = create_app()

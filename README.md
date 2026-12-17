@@ -190,7 +190,7 @@ The envelope sequence is controlled by the `later(...)` timers in the *"ENVELOPE
 
 ## 🌐 Deployment
 
-GitHub Pages cannot run the Flask backend. Deploy `app.py` to a Python-capable host such as Render or Railway, set `SECRET_KEY` as a private environment variable, and attach persistent storage for the SQLite `instance/` directory.
+GitHub Pages cannot run the Flask backend. Vercel recognizes the root `app.py` Flask entrypoint; it stores SQLite under `/tmp` there so the function can start, but Vercel's temporary filesystem is not durable and may reset between invocations. Set `SECRET_KEY` in Vercel Project Settings → Environment Variables. For accounts and invitations that must persist reliably, deploy to a Python host with a persistent disk such as Render, or connect a managed database.
 
 ### GitHub source repository
 
