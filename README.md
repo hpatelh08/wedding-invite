@@ -19,9 +19,9 @@ Run the Flask app locally using the instructions below.
 - **Background music**: two tracks that cross-fade as the guest moves between sections.
 - **Hero video**: separate desktop and mobile clips.
 - **Python backend**: account signup/login, password hashing, private invitation storage, and share tokens backed by SQLite.
-- **Invitation editor**: personalize the couple, hosts, venue, photo and event schedule after signing in.
+- **Invitation editor**: personalize the couple, hosts, venue, photo and event schedule after signing in, with a full live preview below the form.
 - **Card designs**: choose a centered Traditional card, a side-by-side Photo-led layout, or a Royal medallion layout. Each has its own palette, and the chosen design carries through the full invitation site and downloads.
-- **Download and share**: export a PNG invitation card, create a short animated silent WebM video, or copy a self-contained link that opens only the read-only invitation.
+- **Download and share**: export a PNG invitation card, create a short animated silent WebM video, or copy a secure token link that opens the full animated invitation for guests.
 - **Clear navigation hints** at every step (tap to open, swipe, scroll down).
 - **Rich link previews** for WhatsApp, Facebook, Telegram, X and LinkedIn (Open Graph and Twitter Card tags).
 - **Accessible**: respects `prefers-reduced-motion`, keyboard-operable door and carousel.
@@ -80,7 +80,7 @@ Signup and login use Flask endpoints and SQLite-backed accounts. Passwords are h
 
 The **User** menu beside **Edit invitation** shows the signed-in email and invitation couple names. **Log out** clears the server session and returns to the login screen. Set a persistent `SECRET_KEY` environment variable in deployments so sessions remain valid after app restarts.
 
-On `details.html`, choose one of three layouts: **Traditional** is centered, **Photo-led split** places the photo beside invitation details on desktop, and **Royal medallion** presents the photo in a round frame with a double border. The design applies to the full invitation site, opened envelope card, read-only shared invitation, PNG, and video. **Download invitation card** saves a PNG and **Download video invitation** records a short animated, silent WebM to the device. **Copy invitation link** creates a server token URL; recipients see only `invite.html`, with no login or editor. The server must be deployed and reachable over HTTPS for forwarded links to work.
+On `details.html`, choose one of three layouts: **Traditional** is centered, **Photo-led split** places the photo beside invitation details on desktop, and **Royal medallion** presents the photo in a round frame with a double border. The design applies to the full invitation site, opened envelope card, shared guest experience, PNG, and video. **Download invitation card** saves a PNG and **Download video invitation** records a short animated, silent WebM to the device. **Copy invitation link** creates a server token URL to `index.html`; guests see the full animated invitation without login or edit controls. The server must be deployed and reachable over HTTPS for forwarded links to work.
 
 This is a college/demo backend, not a production-hardened account service. For public deployment, use HTTPS, a persistent secret, a production WSGI server, rate limiting, database backups, and managed storage/database services.
 
